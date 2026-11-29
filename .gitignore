@@ -1,0 +1,17 @@
+# Credentials and provider access
+secrets/
+*.pem
+*.key
+.env
+.env.*
+*token*
+vm*.sh
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local scratch
+*.tar.gz
+.DS_Store

@@ -1,0 +1,37 @@
+{
+  "harness_version": "1",
+  "engine": "polystrata",
+  "model": "qwen36-ud-q4",
+  "workload": "W5",
+  "run": 1,
+  "ttft_s": 0.3933846550062299,
+  "decode_s": 0.03887597285211086,
+  "total_s": 0.43271632702089846,
+  "prompt_tokens": 27,
+  "completion_tokens": 4,
+  "token_estimate": false,
+  "prefill_tok_s": 68.63511236749287,
+  "decode_tok_s": 77.16848685465392,
+  "peak_vram_mib": 11422,
+  "min_available_ram_mib": 15303,
+  "error": null,
+  "answer": "391",
+  "request_body": {
+    "model": "qwen36-ud-q4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is 17*23? Answer with only the number."
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 16,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  }
+}

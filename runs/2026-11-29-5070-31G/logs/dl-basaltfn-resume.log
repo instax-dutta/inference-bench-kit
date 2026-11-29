@@ -1,0 +1,4 @@
+nohup: ignoring input
+Downloading 'Qwen3.8-FN-NVFP4-DQ6_K.basalt' to '/workspace/5070-bench/models/basaltfn/.cache/huggingface/download/8vzBFHJ1zq02MFUEqb80UoL7y3s=.177f9b70c63ecd7efd17fc705ad85a8c8253d59e4f04dd10a001b556d15fad33.incomplete' (resume from 1024000000/131681979197)
+Download complete. Moving file to /workspace/5070-bench/models/basaltfn/Qwen3.8-FN-NVFP4-DQ6_K.basalt
+/workspace/5070-bench/models/basaltfn/Qwen3.8-FN-NVFP4-DQ6_K.basalt

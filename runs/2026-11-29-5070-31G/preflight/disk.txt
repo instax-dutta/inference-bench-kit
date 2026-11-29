@@ -1,0 +1,9 @@
+Filesystem      Size  Used Avail Use% Mounted on
+fuse-overlayfs  1.7T  190G  1.5T  12% /
+tmpfs            64M     0   64M   0% /dev
+shm              64M   84K   64M   1% /dev/shm
+overlay         1.7T  190G  1.5T  12% /etc/hosts
+tmpfs           3.2G  2.3M  3.2G   1% /run/nvidia-persistenced/socket
+/dev/nvme0n1p2  196G   72G  115G  39% /usr/bin/nvidia-smi
+tmpfs            64M     0   64M   0% /proc/keys
+tmpfs           4.0K  4.0K     0 100% /run/nvidia-ctk-hook39a22654-d9a0-4157-9965-9c631e39845b

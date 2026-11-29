@@ -1,0 +1,4 @@
+nohup: ignoring input
+Downloading 'Inkling-2-Mini-UD-Q4_K_XL.gguf' to '/workspace/5070-bench/models/inkling/.cache/huggingface/download/OReYLu8KwfUIJWLElpgq0Nthx3k=.e64276656f072e9b2197a61723667cbdb71da66a716ffd966e572c21088f3cd3.incomplete'
+Download complete. Moving file to /workspace/5070-bench/models/inkling/Inkling-2-Mini-UD-Q4_K_XL.gguf
+/workspace/5070-bench/models/inkling/Inkling-2-Mini-UD-Q4_K_XL.gguf

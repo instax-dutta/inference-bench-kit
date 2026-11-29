@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="450.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold">Decode speed vs prompt length</text>
+<line x1="90" y1="440.0" x2="870" y2="440.0" stroke="#e8e8e8"/>
+<text x="82" y="444.0" text-anchor="end" font-family="sans-serif" font-size="11">10</text>
+<line x1="90" y1="345.0" x2="870" y2="345.0" stroke="#e8e8e8"/>
+<text x="82" y="349.0" text-anchor="end" font-family="sans-serif" font-size="11">66</text>
+<line x1="90" y1="250.0" x2="870" y2="250.0" stroke="#e8e8e8"/>
+<text x="82" y="254.0" text-anchor="end" font-family="sans-serif" font-size="11">121</text>
+<line x1="90" y1="155.0" x2="870" y2="155.0" stroke="#e8e8e8"/>
+<text x="82" y="159.0" text-anchor="end" font-family="sans-serif" font-size="11">177</text>
+<line x1="90" y1="60.0" x2="870" y2="60.0" stroke="#e8e8e8"/>
+<text x="82" y="64.0" text-anchor="end" font-family="sans-serif" font-size="11">233</text>
+<line x1="90.0" y1="60" x2="90.0" y2="440" stroke="#f0f0f0"/>
+<text x="90.0" y="460" text-anchor="middle" font-family="sans-serif" font-size="11">128</text>
+<line x1="577.5" y1="60" x2="577.5" y2="440" stroke="#f0f0f0"/>
+<text x="577.5" y="460" text-anchor="middle" font-family="sans-serif" font-size="11">4096</text>
+<line x1="772.5" y1="60" x2="772.5" y2="440" stroke="#f0f0f0"/>
+<text x="772.5" y="460" text-anchor="middle" font-family="sans-serif" font-size="11">16384</text>
+<line x1="870.0" y1="60" x2="870.0" y2="440" stroke="#f0f0f0"/>
+<text x="870.0" y="460" text-anchor="middle" font-family="sans-serif" font-size="11">32768</text>
+<line x1="90" y1="440" x2="870" y2="440" stroke="#333"/>
+<line x1="90" y1="60" x2="90" y2="440" stroke="#333"/>
+<text x="450.0" y="502" text-anchor="middle" font-family="sans-serif" font-size="13">Prompt tokens (log2 x axis)</text>
+<text x="16" y="250.0" transform="rotate(-90 16 250.0)" text-anchor="middle" font-family="sans-serif" font-size="13">tok/s</text>
+<polyline points="90.0,273.6 577.5,288.9 772.5,315.0 870.0,336.1" fill="none" stroke="#1f77b4" stroke-width="2.5"/>
+<circle cx="90.0" cy="273.6" r="5" fill="#1f77b4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="577.5" cy="288.9" r="5" fill="#1f77b4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="772.5" cy="315.0" r="5" fill="#1f77b4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="870.0" cy="336.1" r="5" fill="#1f77b4" stroke="#fff" stroke-width="1.2"/>
+<rect x="640" y="68" width="12" height="12" fill="#1f77b4"/>
+<text x="658" y="79" font-family="sans-serif" font-size="12">polystrata / inkling-ud-q4</text>
+<polyline points="90.0,181.7 577.5,95.9 772.5,86.2 870.0,93.5" fill="none" stroke="#ff7f0e" stroke-width="2.5"/>
+<circle cx="90.0" cy="181.7" r="5" fill="#ff7f0e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="577.5" cy="95.9" r="5" fill="#ff7f0e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="772.5" cy="86.2" r="5" fill="#ff7f0e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="870.0" cy="93.5" r="5" fill="#ff7f0e" stroke="#fff" stroke-width="1.2"/>
+<rect x="640" y="88" width="12" height="12" fill="#ff7f0e"/>
+<text x="658" y="99" font-family="sans-serif" font-size="12">polystrata / qwen36-ud-q4</text>
+<polyline points="90.0,334.1 577.5,357.3 772.5,377.1 870.0,396.8" fill="none" stroke="#2ca02c" stroke-width="2.5"/>
+<circle cx="90.0" cy="334.1" r="5" fill="#2ca02c" stroke="#fff" stroke-width="1.2"/>
+<circle cx="577.5" cy="357.3" r="5" fill="#2ca02c" stroke="#fff" stroke-width="1.2"/>
+<circle cx="772.5" cy="377.1" r="5" fill="#2ca02c" stroke="#fff" stroke-width="1.2"/>
+<circle cx="870.0" cy="396.8" r="5" fill="#2ca02c" stroke="#fff" stroke-width="1.2"/>
+<rect x="640" y="108" width="12" height="12" fill="#2ca02c"/>
+<text x="658" y="119" font-family="sans-serif" font-size="12">strata / qwen36-ud-q4</text>
+<polyline points="90.0,370.5 577.5,350.1 772.5,382.9 870.0,413.8" fill="none" stroke="#d62728" stroke-width="2.5"/>
+<circle cx="90.0" cy="370.5" r="5" fill="#d62728" stroke="#fff" stroke-width="1.2"/>
+<circle cx="577.5" cy="350.1" r="5" fill="#d62728" stroke="#fff" stroke-width="1.2"/>
+<circle cx="772.5" cy="382.9" r="5" fill="#d62728" stroke="#fff" stroke-width="1.2"/>
+<circle cx="870.0" cy="413.8" r="5" fill="#d62728" stroke="#fff" stroke-width="1.2"/>
+<rect x="640" y="128" width="12" height="12" fill="#d62728"/>
+<text x="658" y="139" font-family="sans-serif" font-size="12">strata-rerun / inkling-ud-q4</text>
+</svg>

@@ -1,0 +1,197 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5070 Local Inference Benchmark Report</title><style>
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f4f6fb;color:#12203a}
+header{background:linear-gradient(125deg,#0f172a,#1d4ed8);color:#fff;padding:46px 8vw} header h1{margin:0;font-size:38px} header p{margin:10px 0 0;max-width:780px;color:#cbd7f5;line-height:1.6}
+main{max-width:1180px;margin:-24px auto 60px;padding:0 22px} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.metric{background:#fff;border-radius:14px;padding:20px;box-shadow:0 8px 24px rgba(15,23,42,.10)} .metric .v{font-size:32px;font-weight:800;color:#1d4ed8} .metric .l{font-size:13px;color:#64748b;margin-top:6px}
+.card{background:#fff;border-radius:14px;padding:24px;margin-top:22px;box-shadow:0 8px 24px rgba(15,23,42,.08)} h2{margin-top:0;font-size:20px} .chart svg{width:100%;height:auto}
+table{width:100%;border-collapse:collapse;font-size:14px} th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:center} th:first-child,td:first-child{text-align:left} td small{display:block;color:#64748b}
+.na{color:#cbd5e1} .brow{display:flex;align-items:center;gap:12px;margin:8px 0} .brow label{width:230px;font-size:13px} .bar{position:relative;flex:1;background:#e8eef9;border-radius:8px;height:24px} .bar span{display:block;height:100%;border-radius:8px} .bar b{position:absolute;right:10px;top:3px;font-size:12px}
+.verdict{border-left:5px solid #16a34a;background:#ecfdf5;padding:16px 20px;border-radius:8px} .blocked{border-left:5px solid #dc2626;background:#fef2f2;padding:16px 20px;border-radius:8px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:13px} pre{background:#0f172a;color:#dbeafe;padding:16px;border-radius:10px;overflow:auto} a{color:#1d4ed8}
+</style></head><body>
+<header><h1>Local Inference Benchmark on RTX 5070 12 GB</h1><p>Three engines from the Basalt vs Strata vs Linger video, tested with one unified OpenAI-compatible harness. Four prompt lengths, three runs per cell, correctness gates on every cell. All numbers are medians.</p></header>
+<main>
+<div class="cards">
+<div class="metric"><div class="v">217.3</div><div class="l">Peak decode, tok/s (PolyStrata + Qwen3.6 at 16K)</div></div>
+<div class="metric"><div class="v">213.0</div><div class="l">Best decode at 32K prompt, tok/s</div></div>
+<div class="metric"><div class="v">6.9s</div><div class="l">Best time to first token at 32K</div></div>
+<div class="metric"><div class="v">92</div><div class="l">Raw request records in evidence folder</div></div>
+</div>
+<section class="card"><div class="verdict"><b>Verdict.</b> PolyStrata with Qwen3.6-35B-A3B UD-Q4_K_XL at 32K context is the throughput winner. It sustains 213.0 tok/s at 32K with 6.9s TTFT. Strata is functional but far slower at long prompts; Basalt is blocked by the VM image, not by the Blackwell GPU.</div></section>
+<section class="card"><h2>Decode throughput vs prompt length</h2><div class="chart"><svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="450.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold">Decode speed vs prompt length</text>
+<line x1="90" y1="440.0" x2="870" y2="440.0" stroke="#e8e8e8"/>
+<text x="82" y="444.0" text-anchor="end" font-family="sans-serif" font-size="11">10</text>
+<line x1="90" y1="345.0" x2="870" y2="345.0" stroke="#e8e8e8"/>
+<text x="82" y="349.0" text-anchor="end" font-family="sans-serif" font-size="11">66</text>
+<line x1="90" y1="250.0" x2="870" y2="250.0" stroke="#e8e8e8"/>
+<text x="82" y="254.0" text-anchor="end" font-family="sans-serif" font-size="11">121</text>
+<line x1="90" y1="155.0" x2="870" y2="155.0" stroke="#e8e8e8"/>
+<text x="82" y="159.0" text-anchor="end" font-family="sans-serif" font-size="11">177</text>
+<line x1="90" y1="60.0" x2="870" y2="60.0" stroke="#e8e8e8"/>
+<text x="82" y="64.0" text-anchor="end" font-family="sans-serif" font-size="11">233</text>
+<line x1="90.0" y1="60" x2="90.0" y2="440" stroke="#f0f0f0"/>
+<text x="90.0" y="460" text-anchor="middle" font-family="sans-serif" font-size="11">128</text>
+<line x1="577.5" y1="60" x2="577.5" y2="440" stroke="#f0f0f0"/>
+<text x="577.5" y="460" text-anchor="middle" font-family="sans-serif" font-size="11">4096</text>
+<line x1="772.5" y1="60" x2="772.5" y2="440" stroke="#f0f0f0"/>
+<text x="772.5" y="460" text-anchor="middle" font-family="sans-serif" font-size="11">16384</text>
+<line x1="870.0" y1="60" x2="870.0" y2="440" stroke="#f0f0f0"/>
+<text x="870.0" y="460" text-anchor="middle" font-family="sans-serif" font-size="11">32768</text>
+<line x1="90" y1="440" x2="870" y2="440" stroke="#333"/>
+<line x1="90" y1="60" x2="90" y2="440" stroke="#333"/>
+<text x="450.0" y="502" text-anchor="middle" font-family="sans-serif" font-size="13">Prompt tokens (log2 x axis)</text>
+<text x="16" y="250.0" transform="rotate(-90 16 250.0)" text-anchor="middle" font-family="sans-serif" font-size="13">tok/s</text>
+<polyline points="90.0,273.6 577.5,288.9 772.5,315.0 870.0,336.1" fill="none" stroke="#1f77b4" stroke-width="2.5"/>
+<circle cx="90.0" cy="273.6" r="5" fill="#1f77b4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="577.5" cy="288.9" r="5" fill="#1f77b4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="772.5" cy="315.0" r="5" fill="#1f77b4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="870.0" cy="336.1" r="5" fill="#1f77b4" stroke="#fff" stroke-width="1.2"/>
+<rect x="640" y="68" width="12" height="12" fill="#1f77b4"/>
+<text x="658" y="79" font-family="sans-serif" font-size="12">polystrata / inkling-ud-q4</text>
+<polyline points="90.0,181.7 577.5,95.9 772.5,86.2 870.0,93.5" fill="none" stroke="#ff7f0e" stroke-width="2.5"/>
+<circle cx="90.0" cy="181.7" r="5" fill="#ff7f0e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="577.5" cy="95.9" r="5" fill="#ff7f0e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="772.5" cy="86.2" r="5" fill="#ff7f0e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="870.0" cy="93.5" r="5" fill="#ff7f0e" stroke="#fff" stroke-width="1.2"/>
+<rect x="640" y="88" width="12" height="12" fill="#ff7f0e"/>
+<text x="658" y="99" font-family="sans-serif" font-size="12">polystrata / qwen36-ud-q4</text>
+<polyline points="90.0,334.1 577.5,357.3 772.5,377.1 870.0,396.8" fill="none" stroke="#2ca02c" stroke-width="2.5"/>
+<circle cx="90.0" cy="334.1" r="5" fill="#2ca02c" stroke="#fff" stroke-width="1.2"/>
+<circle cx="577.5" cy="357.3" r="5" fill="#2ca02c" stroke="#fff" stroke-width="1.2"/>
+<circle cx="772.5" cy="377.1" r="5" fill="#2ca02c" stroke="#fff" stroke-width="1.2"/>
+<circle cx="870.0" cy="396.8" r="5" fill="#2ca02c" stroke="#fff" stroke-width="1.2"/>
+<rect x="640" y="108" width="12" height="12" fill="#2ca02c"/>
+<text x="658" y="119" font-family="sans-serif" font-size="12">strata / qwen36-ud-q4</text>
+<polyline points="90.0,370.5 577.5,350.1 772.5,382.9 870.0,413.8" fill="none" stroke="#d62728" stroke-width="2.5"/>
+<circle cx="90.0" cy="370.5" r="5" fill="#d62728" stroke="#fff" stroke-width="1.2"/>
+<circle cx="577.5" cy="350.1" r="5" fill="#d62728" stroke="#fff" stroke-width="1.2"/>
+<circle cx="772.5" cy="382.9" r="5" fill="#d62728" stroke="#fff" stroke-width="1.2"/>
+<circle cx="870.0" cy="413.8" r="5" fill="#d62728" stroke="#fff" stroke-width="1.2"/>
+<rect x="640" y="128" width="12" height="12" fill="#d62728"/>
+<text x="658" y="139" font-family="sans-serif" font-size="12">strata-rerun / inkling-ud-q4</text>
+</svg>
+
+</div></section><section class="card"><h2>Time to first token vs prompt length</h2><div class="chart"><svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="450.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold">Time to first token vs prompt length</text>
+<line x1="90" y1="440.0" x2="870" y2="440.0" stroke="#e8e8e8"/>
+<text x="82" y="444.0" text-anchor="end" font-family="sans-serif" font-size="11">0</text>
+<line x1="90" y1="345.0" x2="870" y2="345.0" stroke="#e8e8e8"/>
+<text x="82" y="349.0" text-anchor="end" font-family="sans-serif" font-size="11">86</text>
+<line x1="90" y1="250.0" x2="870" y2="250.0" stroke="#e8e8e8"/>
+<text x="82" y="254.0" text-anchor="end" font-family="sans-serif" font-size="11">172</text>
+<line x1="90" y1="155.0" x2="870" y2="155.0" stroke="#e8e8e8"/>
+<text x="82" y="159.0" text-anchor="end" font-family="sans-serif" font-size="11">258</text>
+<line x1="90" y1="60.0" x2="870" y2="60.0" stroke="#e8e8e8"/>
+<text x="82" y="64.0" text-anchor="end" font-family="sans-serif" font-size="11">344</text>
+<line x1="90.0" y1="60" x2="90.0" y2="440" stroke="#f0f0f0"/>
+<text x="90.0" y="460" text-anchor="middle" font-family="sans-serif" font-size="11">128</text>
+<line x1="577.5" y1="60" x2="577.5" y2="440" stroke="#f0f0f0"/>
+<text x="577.5" y="460" text-anchor="middle" font-family="sans-serif" font-size="11">4096</text>
+<line x1="772.5" y1="60" x2="772.5" y2="440" stroke="#f0f0f0"/>
+<text x="772.5" y="460" text-anchor="middle" font-family="sans-serif" font-size="11">16384</text>
+<line x1="870.0" y1="60" x2="870.0" y2="440" stroke="#f0f0f0"/>
+<text x="870.0" y="460" text-anchor="middle" font-family="sans-serif" font-size="11">32768</text>
+<line x1="90" y1="440" x2="870" y2="440" stroke="#333"/>
+<line x1="90" y1="60" x2="90" y2="440" stroke="#333"/>
+<text x="450.0" y="502" text-anchor="middle" font-family="sans-serif" font-size="13">Prompt tokens (log2 x axis)</text>
+<text x="16" y="250.0" transform="rotate(-90 16 250.0)" text-anchor="middle" font-family="sans-serif" font-size="13">seconds</text>
+<polyline points="90.0,439.5 577.5,438.0 772.5,433.0 870.0,426.2" fill="none" stroke="#1f77b4" stroke-width="2.5"/>
+<circle cx="90.0" cy="439.5" r="5" fill="#1f77b4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="577.5" cy="438.0" r="5" fill="#1f77b4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="772.5" cy="433.0" r="5" fill="#1f77b4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="870.0" cy="426.2" r="5" fill="#1f77b4" stroke="#fff" stroke-width="1.2"/>
+<rect x="640" y="68" width="12" height="12" fill="#1f77b4"/>
+<text x="658" y="79" font-family="sans-serif" font-size="12">polystrata / inkling-ud-q4</text>
+<polyline points="90.0,439.7 577.5,438.5 772.5,435.9 870.0,432.4" fill="none" stroke="#ff7f0e" stroke-width="2.5"/>
+<circle cx="90.0" cy="439.7" r="5" fill="#ff7f0e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="577.5" cy="438.5" r="5" fill="#ff7f0e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="772.5" cy="435.9" r="5" fill="#ff7f0e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="870.0" cy="432.4" r="5" fill="#ff7f0e" stroke="#fff" stroke-width="1.2"/>
+<rect x="640" y="88" width="12" height="12" fill="#ff7f0e"/>
+<text x="658" y="99" font-family="sans-serif" font-size="12">polystrata / qwen36-ud-q4</text>
+<polyline points="90.0,439.1 577.5,438.3 772.5,434.2 870.0,429.1" fill="none" stroke="#2ca02c" stroke-width="2.5"/>
+<circle cx="90.0" cy="439.1" r="5" fill="#2ca02c" stroke="#fff" stroke-width="1.2"/>
+<circle cx="577.5" cy="438.3" r="5" fill="#2ca02c" stroke="#fff" stroke-width="1.2"/>
+<circle cx="772.5" cy="434.2" r="5" fill="#2ca02c" stroke="#fff" stroke-width="1.2"/>
+<circle cx="870.0" cy="429.1" r="5" fill="#2ca02c" stroke="#fff" stroke-width="1.2"/>
+<rect x="640" y="108" width="12" height="12" fill="#2ca02c"/>
+<text x="658" y="119" font-family="sans-serif" font-size="12">strata / qwen36-ud-q4</text>
+<polyline points="90.0,438.2 577.5,427.2 772.5,365.0 870.0,88.1" fill="none" stroke="#d62728" stroke-width="2.5"/>
+<circle cx="90.0" cy="438.2" r="5" fill="#d62728" stroke="#fff" stroke-width="1.2"/>
+<circle cx="577.5" cy="427.2" r="5" fill="#d62728" stroke="#fff" stroke-width="1.2"/>
+<circle cx="772.5" cy="365.0" r="5" fill="#d62728" stroke="#fff" stroke-width="1.2"/>
+<circle cx="870.0" cy="88.1" r="5" fill="#d62728" stroke="#fff" stroke-width="1.2"/>
+<rect x="640" y="128" width="12" height="12" fill="#d62728"/>
+<text x="658" y="139" font-family="sans-serif" font-size="12">strata-rerun / inkling-ud-q4</text>
+</svg>
+
+</div></section><section class="card"><h2>Prefill throughput vs prompt length</h2><div class="chart"><svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="450.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold">Prefill speed vs prompt length</text>
+<line x1="90" y1="440.0" x2="870" y2="440.0" stroke="#e8e8e8"/>
+<text x="82" y="444.0" text-anchor="end" font-family="sans-serif" font-size="11">0</text>
+<line x1="90" y1="345.0" x2="870" y2="345.0" stroke="#e8e8e8"/>
+<text x="82" y="349.0" text-anchor="end" font-family="sans-serif" font-size="11">1006</text>
+<line x1="90" y1="250.0" x2="870" y2="250.0" stroke="#e8e8e8"/>
+<text x="82" y="254.0" text-anchor="end" font-family="sans-serif" font-size="11">2013</text>
+<line x1="90" y1="155.0" x2="870" y2="155.0" stroke="#e8e8e8"/>
+<text x="82" y="159.0" text-anchor="end" font-family="sans-serif" font-size="11">3019</text>
+<line x1="90" y1="60.0" x2="870" y2="60.0" stroke="#e8e8e8"/>
+<text x="82" y="64.0" text-anchor="end" font-family="sans-serif" font-size="11">4026</text>
+<line x1="90.0" y1="60" x2="90.0" y2="440" stroke="#f0f0f0"/>
+<text x="90.0" y="460" text-anchor="middle" font-family="sans-serif" font-size="11">128</text>
+<line x1="577.5" y1="60" x2="577.5" y2="440" stroke="#f0f0f0"/>
+<text x="577.5" y="460" text-anchor="middle" font-family="sans-serif" font-size="11">4096</text>
+<line x1="772.5" y1="60" x2="772.5" y2="440" stroke="#f0f0f0"/>
+<text x="772.5" y="460" text-anchor="middle" font-family="sans-serif" font-size="11">16384</text>
+<line x1="870.0" y1="60" x2="870.0" y2="440" stroke="#f0f0f0"/>
+<text x="870.0" y="460" text-anchor="middle" font-family="sans-serif" font-size="11">32768</text>
+<line x1="90" y1="440" x2="870" y2="440" stroke="#333"/>
+<line x1="90" y1="60" x2="90" y2="440" stroke="#333"/>
+<text x="450.0" y="502" text-anchor="middle" font-family="sans-serif" font-size="13">Prompt tokens (log2 x axis)</text>
+<text x="16" y="250.0" transform="rotate(-90 16 250.0)" text-anchor="middle" font-family="sans-serif" font-size="13">tok/s</text>
+<polyline points="90.0,409.9 577.5,242.8 772.5,217.1 870.0,222.2" fill="none" stroke="#1f77b4" stroke-width="2.5"/>
+<circle cx="90.0" cy="409.9" r="5" fill="#1f77b4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="577.5" cy="242.8" r="5" fill="#1f77b4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="772.5" cy="217.1" r="5" fill="#1f77b4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="870.0" cy="222.2" r="5" fill="#1f77b4" stroke="#fff" stroke-width="1.2"/>
+<rect x="640" y="68" width="12" height="12" fill="#1f77b4"/>
+<text x="658" y="79" font-family="sans-serif" font-size="12">polystrata / inkling-ud-q4</text>
+<polyline points="90.0,394.0 577.5,198.3 772.5,97.2 870.0,87.5" fill="none" stroke="#ff7f0e" stroke-width="2.5"/>
+<circle cx="90.0" cy="394.0" r="5" fill="#ff7f0e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="577.5" cy="198.3" r="5" fill="#ff7f0e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="772.5" cy="97.2" r="5" fill="#ff7f0e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="870.0" cy="87.5" r="5" fill="#ff7f0e" stroke="#fff" stroke-width="1.2"/>
+<rect x="640" y="88" width="12" height="12" fill="#ff7f0e"/>
+<text x="658" y="99" font-family="sans-serif" font-size="12">polystrata / qwen36-ud-q4</text>
+<polyline points="90.0,423.0 577.5,229.3 772.5,198.8 870.0,194.4" fill="none" stroke="#2ca02c" stroke-width="2.5"/>
+<circle cx="90.0" cy="423.0" r="5" fill="#2ca02c" stroke="#fff" stroke-width="1.2"/>
+<circle cx="577.5" cy="229.3" r="5" fill="#2ca02c" stroke="#fff" stroke-width="1.2"/>
+<circle cx="772.5" cy="198.8" r="5" fill="#2ca02c" stroke="#fff" stroke-width="1.2"/>
+<circle cx="870.0" cy="194.4" r="5" fill="#2ca02c" stroke="#fff" stroke-width="1.2"/>
+<rect x="640" y="108" width="12" height="12" fill="#2ca02c"/>
+<text x="658" y="119" font-family="sans-serif" font-size="12">strata / qwen36-ud-q4</text>
+<polyline points="90.0,431.0 577.5,409.2 772.5,419.1 870.0,431.5" fill="none" stroke="#d62728" stroke-width="2.5"/>
+<circle cx="90.0" cy="431.0" r="5" fill="#d62728" stroke="#fff" stroke-width="1.2"/>
+<circle cx="577.5" cy="409.2" r="5" fill="#d62728" stroke="#fff" stroke-width="1.2"/>
+<circle cx="772.5" cy="419.1" r="5" fill="#d62728" stroke="#fff" stroke-width="1.2"/>
+<circle cx="870.0" cy="431.5" r="5" fill="#d62728" stroke="#fff" stroke-width="1.2"/>
+<rect x="640" y="128" width="12" height="12" fill="#d62728"/>
+<text x="658" y="139" font-family="sans-serif" font-size="12">strata-rerun / inkling-ud-q4</text>
+</svg>
+
+</div></section>
+<section class="card"><h2>Decode throughput matrix, tok/s (cell subtext = TTFT seconds)</h2><table><tr><th>Engine / model</th><th>W1 128t</th><th>W2 4K</th><th>W3 16K</th><th>W4 32K</th></tr><tr><th>ollama / inkling-bench</th><td class="na">-</td><td style="background:rgba(37,99,235,0.17)"><b>29.0</b><small>32.39528939104639s</small></td><td class="na">-</td><td class="na">-</td></tr><tr><th>polystrata / inkling-ud-q4</th><td style="background:rgba(37,99,235,0.37)"><b>107.4</b><small>0.4707804520148784s</small></td><td style="background:rgba(37,99,235,0.35)"><b>98.4</b><small>1.8124618669971824s</small></td><td style="background:rgba(37,99,235,0.31)"><b>83.1</b><small>6.36473897495307s</small></td><td style="background:rgba(37,99,235,0.28)"><b>70.7</b><small>12.499362095957622s</small></td></tr><tr><th>polystrata / qwen36-ud-q4</th><td style="background:rgba(37,99,235,0.51)"><b>161.3</b><small>0.28747048787772655s</small></td><td style="background:rgba(37,99,235,0.64)"><b>211.6</b><small>1.3160011579748243s</small></td><td style="background:rgba(37,99,235,0.65)"><b>217.3</b><small>3.6792834419757128s</small></td><td style="background:rgba(37,99,235,0.64)"><b>213.0</b><small>6.865644927835092s</small></td></tr><tr><th>strata / qwen36-ud-q4</th><td style="background:rgba(37,99,235,0.28)"><b>71.9</b><small>0.7706332358065993s</small></td><td style="background:rgba(37,99,235,0.25)"><b>58.3</b><small>1.50860769697465s</small></td><td style="background:rgba(37,99,235,0.22)"><b>46.7</b><small>5.229391533881426s</small></td><td style="background:rgba(37,99,235,0.19)"><b>35.1</b><small>9.852399070048705s</small></td></tr><tr><th>strata-rerun / inkling-ud-q4</th><td style="background:rgba(37,99,235,0.23)"><b>50.6</b><small>1.5898134978488088s</small></td><td style="background:rgba(37,99,235,0.26)"><b>62.5</b><small>11.619291489943862s</small></td><td style="background:rgba(37,99,235,0.21)"><b>43.3</b><small>67.8902805710677s</small></td><td style="background:rgba(37,99,235,0.16)"><b>25.1</b><small>318.3862019840162s</small></td></tr></table></section>
+<section class="card"><h2>W2 short-prompt decode comparison</h2><div class="brow"><label>ollama / inkling-bench</label><div class="bar"><span style="width:13.3%;background:#2563eb"></span><b>29.0</b></div></div><div class="brow"><label>polystrata / inkling-ud-q4</label><div class="bar"><span style="width:45.3%;background:#2563eb"></span><b>98.4</b></div></div><div class="brow"><label>polystrata / qwen36-ud-q4</label><div class="bar"><span style="width:97.4%;background:#2563eb"></span><b>211.6</b></div></div><div class="brow"><label>strata / qwen36-ud-q4</label><div class="bar"><span style="width:26.8%;background:#2563eb"></span><b>58.3</b></div></div><div class="brow"><label>strata-rerun / inkling-ud-q4</label><div class="bar"><span style="width:28.8%;background:#2563eb"></span><b>62.5</b></div></div></section>
+<section class="card"><h2>Best config, copy-paste</h2><pre>cd /workspace/5070-bench/PolyStrata
+./setup.sh --custom-gguf /workspace/5070-bench/models/qwen36/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf \
+  --port 8081 --context 32768 --yes --no-start
+cd terminal
+./run-qwen36-qwen3.6-35b-a3b-ud-q4_k_xl.sh</pre><p>Request body: <code>{"chat_template_kwargs":{"enable_thinking":false}}</code>. Evidence: <code>runs/2026-11-29-5070-31G/</code>.</p></section>
+<section class="card"><div class="blocked"><b>Attempted but blocked.</b> Basalt and llama.cpp prebuilts require glibc 2.38; this image has 2.35. Ollama OOMs at 32K context and returns empty responses at 8K. These are recorded as blocked or unreliable, not as slow results. Flash-Next downloaded in full and was attempted last, then closed.</div></section>
+<section class="card"><h2>Method</h2><ul><li>One harness for every engine: <code>/v1/chat/completions</code>, streaming, temperature 0, 128-token cap, thinking off, unique prompt tag.</li><li>Fresh process per run, first request after load measured, 3 runs per cell, median and range reported.</li><li>Correctness gate before each cell: <code>17*23 = 391</code>.</li><li>X/Y charts use prompt tokens on a log2 x axis with markers at each workload.</li></ul><p>Full write-up: <a href="REPORT.md">REPORT.md</a>, config details: <a href="BEST-CONFIGS.md">BEST-CONFIGS.md</a>, gotchas: <a href="../runs/2026-11-29-5070-31G/FINDINGS.md">FINDINGS.md</a>.</p></section>
+</main></body></html>

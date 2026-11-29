@@ -1,0 +1,149 @@
+nohup: ignoring input
+    These files are a custom build of Qwen3.6-35B-A3B (settings of UD-Q4_K_XL); it is listed as 'qwen36-ud-q4'.
+    Checking the engine for this computer…
+    No engine is installed yet. Getting the one for your graphics card…
+    Reading the signed update feed
+    Downloading engine 0.1.69 linux-x86_64-cuda-cuda13 (593 MB)
+    Downloading the engine… 0%
+    Downloading the engine… 1%
+    Downloading the engine… 3%
+    Downloading the engine… 4%
+    Downloading the engine… 5%
+    Downloading the engine… 6%
+    Downloading the engine… 7%
+    Downloading the engine… 8%
+    Downloading the engine… 9%
+    Downloading the engine… 10%
+    Downloading the engine… 11%
+    Downloading the engine… 12%
+    Downloading the engine… 13%
+    Downloading the engine… 14%
+    Downloading the engine… 15%
+    Downloading the engine… 16%
+    Downloading the engine… 17%
+    Downloading the engine… 18%
+    Downloading the engine… 19%
+    Downloading the engine… 20%
+    Downloading the engine… 21%
+    Downloading the engine… 22%
+    Downloading the engine… 23%
+    Downloading the engine… 24%
+    Downloading the engine… 25%
+    Downloading the engine… 26%
+    Downloading the engine… 27%
+    Downloading the engine… 28%
+    Downloading the engine… 29%
+    Downloading the engine… 30%
+    Downloading the engine… 31%
+    Downloading the engine… 32%
+    Downloading the engine… 33%
+    Downloading the engine… 34%
+    Downloading the engine… 35%
+    Downloading the engine… 36%
+    Downloading the engine… 37%
+    Downloading the engine… 38%
+    Downloading the engine… 39%
+    Downloading the engine… 40%
+    Downloading the engine… 41%
+    Downloading the engine… 42%
+    Downloading the engine… 43%
+    Downloading the engine… 44%
+    Downloading the engine… 45%
+    Downloading the engine… 46%
+    Downloading the engine… 47%
+    Downloading the engine… 48%
+    Downloading the engine… 49%
+    Downloading the engine… 50%
+    Downloading the engine… 51%
+    Downloading the engine… 52%
+    Downloading the engine… 53%
+    Downloading the engine… 54%
+    Downloading the engine… 55%
+    Downloading the engine… 56%
+    Downloading the engine… 57%
+    Downloading the engine… 58%
+    Downloading the engine… 59%
+    Downloading the engine… 60%
+    Downloading the engine… 61%
+    Downloading the engine… 62%
+    Downloading the engine… 63%
+    Downloading the engine… 64%
+    Downloading the engine… 65%
+    Downloading the engine… 66%
+    Downloading the engine… 67%
+    Downloading the engine… 68%
+    Downloading the engine… 69%
+    Downloading the engine… 70%
+    Downloading the engine… 71%
+    Downloading the engine… 72%
+    Downloading the engine… 73%
+    Downloading the engine… 74%
+    Downloading the engine… 75%
+    Downloading the engine… 76%
+    Downloading the engine… 77%
+    Downloading the engine… 78%
+    Downloading the engine… 79%
+    Downloading the engine… 80%
+    Downloading the engine… 81%
+    Downloading the engine… 82%
+    Downloading the engine… 83%
+    Downloading the engine… 84%
+    Downloading the engine… 85%
+    Downloading the engine… 86%
+    Downloading the engine… 87%
+    Downloading the engine… 88%
+    Downloading the engine… 89%
+    Downloading the engine… 90%
+    Downloading the engine… 91%
+    Downloading the engine… 92%
+    Downloading the engine… 93%
+    Downloading the engine… 94%
+    Downloading the engine… 95%
+    Downloading the engine… 96%
+    Downloading the engine… 97%
+    Downloading the engine… 98%
+    Downloading the engine… 99%
+    Downloading the engine… 100%
+    Unpacking 0.1.69 linux-x86_64-cuda-cuda13
+    Checking the package signature and every file
+    Test-starting engine 0.1.69 linux-x86_64-cuda-cuda13 before switching to it
+    Switching to engine 0.1.69 linux-x86_64-cuda-cuda13
+    Engine 0.1.69 is installed and will be used on the next start
+    The engine is installed.
+    Preparing Qwen3.6-35B-A3B UD-Q4_K_XL from your model files…
+    Getting your model ready
+    Checking your computer
+    Getting the helper packages ready
+    Checking the engine for this PC
+    Getting the model files
+    The model files are on this computer; checking them
+    Checking that the model files are complete (a few minutes for a big model; nothing is downloaded)
+    Checking that the model files are complete (a few minutes for a big model; nothing is downloaded): 0.0 of 22.9 GB
+    Checking that the model files are complete (a few minutes for a big model; nothing is downloaded): 2.3 of 22.9 GB
+    Checking that the model files are complete (a few minutes for a big model; nothing is downloaded): 4.8 of 22.9 GB
+    Checking that the model files are complete (a few minutes for a big model; nothing is downloaded): 8.2 of 22.9 GB
+    Checking that the model files are complete (a few minutes for a big model; nothing is downloaded): 11.7 of 22.9 GB
+    Checking that the model files are complete (a few minutes for a big model; nothing is downloaded): 15.2 of 22.9 GB
+    Checking that the model files are complete (a few minutes for a big model; nothing is downloaded): 18.8 of 22.9 GB
+    Checking that the model files are complete (a few minutes for a big model; nothing is downloaded): 22.7 of 22.9 GB
+    The model files are on this computer; checking them
+    Preparing the tokenizer
+    Saving the model's settings
+    Qwen3.6-35B-A3B UD-Q4_K_XL is ready.
+    Writing this launch's settings…
+    Settings are saved.
+    Starting the engine and loading the model. The first start can take a few minutes.
+    Loading the model… 15 s
+    Loading the model… 30 s
+    Loading the model… 45 s
+    The model is loaded and answering.
+    Ready: http://127.0.0.1:8080
+    Strata is serving.
+
+Strata is serving.
+  This computer  http://127.0.0.1:8080/v1
+  Anthropic apps http://127.0.0.1:8080   (Claude Code: ANTHROPIC_BASE_URL, no /v1 at the end)
+  Engine log     /root/.local/state/strata/launch/ud-q4_k_xl-32k.engine.log   (follow it: strata logs --follow)
+  Watch it:    strata monitor --url http://127.0.0.1:8080
+  Connect an app:  strata connect opencode      Stop:  strata launch --stop
+  To keep these settings for next time, add --save-preset NAME.

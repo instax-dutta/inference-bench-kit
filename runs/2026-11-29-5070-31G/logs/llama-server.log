@@ -1,0 +1,10 @@
+nohup: ignoring input
+./llama-server: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.38' not found (required by /workspace/5070-bench/llama-bin/libllama-server-impl.so)
+./llama-server: /lib/x86_64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.32' not found (required by /workspace/5070-bench/llama-bin/libllama-server-impl.so)
+./llama-server: /lib/x86_64-linux-gnu/libm.so.6: version `GLIBC_2.38' not found (required by /workspace/5070-bench/llama-bin/libllama-common.so.1)
+./llama-server: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.38' not found (required by /workspace/5070-bench/llama-bin/libllama-common.so.1)
+./llama-server: /lib/x86_64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.32' not found (required by /workspace/5070-bench/llama-bin/libllama-common.so.1)
+./llama-server: /lib/x86_64-linux-gnu/libm.so.6: version `GLIBC_2.38' not found (required by /workspace/5070-bench/llama-bin/libmtmd.so.1)
+./llama-server: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.38' not found (required by /workspace/5070-bench/llama-bin/libmtmd.so.1)
+./llama-server: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.38' not found (required by /workspace/5070-bench/llama-bin/libllama.so.1)
+./llama-server: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.38' not found (required by /workspace/5070-bench/llama-bin/libggml-base.so.1)

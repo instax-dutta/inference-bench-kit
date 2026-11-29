@@ -1,0 +1,35 @@
+{
+  "harness_version": "1",
+  "engine": "polystrata",
+  "model": "inkling-ud-q4",
+  "workload": "W5",
+  "run": 1,
+  "ttft_s": 0.7373991610947996,
+  "decode_s": null,
+  "total_s": 0.7781958060804754,
+  "prompt_tokens": 28,
+  "completion_tokens": 3,
+  "token_estimate": false,
+  "prefill_tok_s": 37.97129353717875,
+  "decode_tok_s": null,
+  "peak_vram_mib": 11418,
+  "min_available_ram_mib": 17512,
+  "error": null,
+  "answer": "391",
+  "request_body": {
+    "model": "inkling-ud-q4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is 17*23? Answer with only the number."
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 16,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "reasoning_effort": 0
+  }
+}

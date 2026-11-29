@@ -1,0 +1,35 @@
+{
+  "harness_version": "1",
+  "engine": "strata-rerun",
+  "model": "inkling-ud-q4",
+  "workload": "W1",
+  "run": 1,
+  "ttft_s": 1.554939673980698,
+  "decode_s": 1.8144183559343219,
+  "total_s": 3.4252301829401404,
+  "prompt_tokens": 150,
+  "completion_tokens": 54,
+  "token_estimate": false,
+  "prefill_tok_s": 96.466764923423,
+  "decode_tok_s": 29.21046286081471,
+  "peak_vram_mib": 11498,
+  "min_available_ram_mib": 11230,
+  "error": null,
+  "answer": "The paragraph describes a local inference engine that optimizes performance by keeping frequently used experts on the GPU while computing the rest on the CPU, streaming long prompts in chunks, and using speculative drafting to verify and emit multiple tokens in a single pass.",
+  "request_body": {
+    "model": "inkling-ud-q4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "TAG 4a56433cbc35. The local inference engine keeps the most frequently used experts on the graphics card and computes the remaining ones on the processor at the same time. Long prompts are read in chunks while the next layer streams into memory. Speculative drafting proposes several tokens that the target model verifies in one pass, and the accepted tokens are emitted together. The local inference engine keeps the most frequently used experts on the graphics card and computes the remaining ones on the processor at the same time. Long prompts are read in chunks while the next layer streams\n\nQuestion: Summarise the paragraph in one sentence.\n"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 128,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "reasoning_effort": 0
+  }
+}

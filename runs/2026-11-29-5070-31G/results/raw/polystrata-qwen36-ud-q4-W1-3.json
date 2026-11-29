@@ -1,0 +1,37 @@
+{
+  "harness_version": "1",
+  "engine": "polystrata",
+  "model": "qwen36-ud-q4",
+  "workload": "W1",
+  "run": 3,
+  "ttft_s": 0.2609063310083002,
+  "decode_s": 0.1899314159527421,
+  "total_s": 0.4592334011103958,
+  "prompt_tokens": 141,
+  "completion_tokens": 38,
+  "token_estimate": false,
+  "prefill_tok_s": 540.4238350793963,
+  "decode_tok_s": 194.80716138717239,
+  "peak_vram_mib": 11668,
+  "min_available_ram_mib": 14867,
+  "error": null,
+  "answer": "The local inference engine optimizes performance by keeping frequently used experts on the graphics card, processing long prompts in chunks, and utilizing speculative drafting to verify and emit tokens in a single pass.",
+  "request_body": {
+    "model": "qwen36-ud-q4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "TAG 59028203a90d. The local inference engine keeps the most frequently used experts on the graphics card and computes the remaining ones on the processor at the same time. Long prompts are read in chunks while the next layer streams into memory. Speculative drafting proposes several tokens that the target model verifies in one pass, and the accepted tokens are emitted together. The local inference engine keeps the most frequently used experts on the graphics card and computes the remaining ones on the processor at the same time. Long prompts are read in chunks while the next layer streams\n\nQuestion: Summarise the paragraph in one sentence.\n"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 128,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  }
+}

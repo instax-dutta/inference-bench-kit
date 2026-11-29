@@ -1,0 +1,35 @@
+{
+  "harness_version": "1",
+  "engine": "strata",
+  "model": "inkling-ud-q4",
+  "workload": "W5",
+  "run": 3,
+  "ttft_s": null,
+  "decode_s": null,
+  "total_s": 0.02352794911712408,
+  "prompt_tokens": null,
+  "completion_tokens": null,
+  "token_estimate": false,
+  "prefill_tok_s": null,
+  "decode_tok_s": null,
+  "peak_vram_mib": 10040,
+  "min_available_ram_mib": 14227,
+  "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+  "answer": "",
+  "request_body": {
+    "model": "inkling-ud-q4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is 17*23? Answer with only the number."
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 16,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "reasoning_effort": 0
+  }
+}

@@ -1,0 +1,52 @@
+nohup: ignoring input
+loading the model (the first start takes a minute or two) ...
+[strata] starting the engine: reading the model's weights ...
+[strata] still starting (20 s) - please wait ...
+ready: http://127.0.0.1:8081/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 32768 tokens)
+       Monitor: http://127.0.0.1:8081/ in a browser; close this window to stop the model
+[strata] done: 4 tokens in 0 s (100.5 tok/s) (stop, cancel=False), expert cache 51.6% hit
+[strata] done: 4 tokens in 0 s (159.4 tok/s) (stop, cancel=False), expert cache 81.6% hit
+[strata] done: 4 tokens in 0 s (199.0 tok/s) (stop, cancel=False), expert cache 92.4% hit
+[strata] done: 38 tokens in 1 s (100.0 tok/s) (stop, cancel=False), expert cache 67.1% hit
+[strata] done: 38 tokens in 1 s (165.2 tok/s) (stop, cancel=False), expert cache 84.8% hit
+[strata] done: 38 tokens in 0 s (191.6 tok/s) (stop, cancel=False), expert cache 85.6% hit
+[strata] reading the prompt: 2,710 of 3,369 tokens, 1 s so far
+[strata] done: 39 tokens in 1 s (205.0 tok/s) (stop, cancel=False), expert cache 99.5% hit
+[strata] reading the prompt: 2,630 of 3,371 tokens, 1 s so far
+[strata] done: 44 tokens in 2 s (205.5 tok/s) (stop, cancel=False), expert cache 99.6% hit
+[strata] reading the prompt: 2,629 of 3,370 tokens, 1 s so far
+[strata] done: 39 tokens in 1 s (242.1 tok/s) (stop, cancel=False), expert cache 99.9% hit
+[strata] reading the prompt: 3,911 of 13,365 tokens, 1 s so far
+[strata] reading the prompt: 8,148 of 13,365 tokens, 2 s so far
+[strata] reading the prompt: 12,060 of 13,365 tokens, 3 s so far
+[strata] done: 44 tokens in 4 s (197.8 tok/s) (stop, cancel=False), expert cache 98.0% hit
+[strata] reading the prompt: 3,585 of 13,365 tokens, 1 s so far
+[strata] reading the prompt: 7,822 of 13,365 tokens, 2 s so far
+[strata] reading the prompt: 12,060 of 13,365 tokens, 3 s so far
+[strata] done: 39 tokens in 4 s (222.1 tok/s) (stop, cancel=False), expert cache 98.6% hit
+[strata] reading the prompt: 3,259 of 13,364 tokens, 1 s so far
+[strata] reading the prompt: 7,496 of 13,364 tokens, 2 s so far
+[strata] reading the prompt: 11,407 of 13,364 tokens, 3 s so far
+[strata] done: 39 tokens in 4 s (209.2 tok/s) (stop, cancel=False), expert cache 98.5% hit
+[strata] reading the prompt: 3,751 of 25,638 tokens, 1 s so far
+[strata] reading the prompt: 8,754 of 25,638 tokens, 2 s so far
+[strata] reading the prompt: 13,131 of 25,638 tokens, 4 s so far
+[strata] reading the prompt: 17,508 of 25,638 tokens, 5 s so far
+[strata] reading the prompt: 22,510 of 25,638 tokens, 6 s so far
+[strata] answering: 41 of max 128 tokens, 164.0 tok/s, 7 s
+[strata] done: 44 tokens in 7 s (201.6 tok/s) (stop, cancel=False), expert cache 88.7% hit
+[strata] reading the prompt: 3,126 of 25,638 tokens, 1 s so far
+[strata] reading the prompt: 8,128 of 25,638 tokens, 2 s so far
+[strata] reading the prompt: 13,131 of 25,638 tokens, 4 s so far
+[strata] reading the prompt: 18,133 of 25,638 tokens, 5 s so far
+[strata] reading the prompt: 23,135 of 25,638 tokens, 6 s so far
+[strata] done: 39 tokens in 7 s (211.6 tok/s) (stop, cancel=False), expert cache 91.6% hit
+[strata] reading the prompt: 3,126 of 25,639 tokens, 1 s so far
+[strata] reading the prompt: 8,129 of 25,639 tokens, 2 s so far
+[strata] reading the prompt: 13,131 of 25,639 tokens, 4 s so far
+[strata] reading the prompt: 18,134 of 25,639 tokens, 5 s so far
+[strata] reading the prompt: 23,136 of 25,639 tokens, 6 s so far
+[strata] done: 42 tokens in 7 s (202.4 tok/s) (stop, cancel=False), expert cache 98.2% hit
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped
